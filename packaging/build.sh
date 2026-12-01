@@ -133,7 +133,7 @@ build_rpm() {
     # technical meaning here.
     rpmbuild --define "_topdir $work" \
              --define "dist %{nil}" \
-             -bb "$work/SPECS/modulejail.spec"
+             -bb "$work/SPECS/modulejail.spec" >/dev/null
 
     # Copy built RPMs to dist/.
     find "$work/RPMS" -name '*.rpm' -type f | while read -r rpm; do
